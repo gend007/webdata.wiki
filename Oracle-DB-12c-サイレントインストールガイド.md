@@ -74,6 +74,16 @@ su - oracle
 vi ~/.bash_profile
 umask 022
 export ORACLE_BASE=/u01/app/oracle
+export ORACLE_HOME=${ORACLE_BASE}/product/12.2.0/db_1
+export PATH=$ORACLE_HOME/bin:$PATH:$HOME/bin
+export LD_LIBRARY_PATH=$ORACLE_HOME/lib
+export ORACLE_SID=orcl
+export NLS_LANG=Japanese_japan.ja16euctilde
+export LC_ALL=ja_JP.utf8
+
+PATH=$PATH:$HOME/.local/bin:$HOME/bin:$ORACLE_HOME/bin
+
+export PATH
 </pre>
 <br><br><br><br>
 ⑦Oracle DB 12cをサイレントインストール
