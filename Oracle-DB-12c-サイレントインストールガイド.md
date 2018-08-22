@@ -80,3 +80,11 @@ export ORACLE_BASE=/u01/app/oracle
 <pre>
 ./runInstaller -ignoreSysPrereqs -waitforcompletion -silent -responseFile /home/oracle/database/response/db_install.rsp
 </pre>
+<br><br><br><br>
+⑧rootユーザにてスクリプトを実行する
+<pre>
+exit
+/u01/app/oraInventory/orainstRoot.sh
+/u01/app/oracle/product/12.2.0/db_1/root.sh
+</pre>
+
