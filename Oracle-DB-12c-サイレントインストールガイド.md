@@ -92,10 +92,12 @@ export PATH
 ⑦Oracle DB 12cをサイレントインストール
 <pre>
 ./runInstaller -ignoreSysPrereqs -waitforcompletion -silent -responseFile /home/oracle/response/db_install.rsp
-</pre>
-><pre>
-以下のメッセージが表示されるが、問題なし
 
+以下のメッセージが表示されるが、問題なし
+[WARNING] [INS-13014] ターゲット環境は、いくつかのオプションの要件を満たしていません。
+原因: 一部のオプションの前提条件が満たされていません。詳細はログを参照してください。installActions2018-08-22_10-54-16PM.log
+情報: アクション: ログから失敗した前提条件チェックのリストを確認します: installActions2018-08-22_10-54-16PM.log。次に、ログ・ファイルまたはインストレーション・マニュ
+アルのいずれかから、前提条件を満たす適切な構成を見つけ、手動で修正してください。
 </pre>
 <br><br><br><br>
 ⑧rootユーザにてスクリプトを実行する
