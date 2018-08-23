@@ -101,3 +101,8 @@ exit
 /u01/app/oracle/product/12.2.0/db_1/root.sh
 </pre>
 
+⑨DBCAにてサイレントでCREATE DATABASE実行
+<pre>
+su - oracle
+dbca -silent -createdatabase -responsefile /home/oracle/response/dbca.rsp
+</pre>
