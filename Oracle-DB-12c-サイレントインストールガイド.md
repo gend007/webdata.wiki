@@ -83,7 +83,10 @@ export LC_ALL=ja_JP.utf8
 
 PATH=$PATH:$HOME/.local/bin:$HOME/bin:$ORACLE_HOME/bin
 
+
 export PATH
+
+. ~/.bash_profile
 </pre>
 <br><br><br><br>
 ⑦Oracle DB 12cをサイレントインストール
