@@ -91,7 +91,7 @@ export PATH
 <br><br><br><br>
 ⑦Oracle DB 12cをサイレントインストール
 <pre>
-./runInstaller -ignoreSysPrereqs -waitforcompletion -silent -responseFile /home/oracle/database/response/db_install.rsp
+./runInstaller -ignoreSysPrereqs -waitforcompletion -silent -responseFile /home/oracle/response/db_install.rsp
 </pre>
 <br><br><br><br>
 ⑧rootユーザにてスクリプトを実行する
