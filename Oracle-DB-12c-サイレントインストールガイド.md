@@ -100,7 +100,7 @@ exit
 /u01/app/oraInventory/orainstRoot.sh
 /u01/app/oracle/product/12.2.0/db_1/root.sh
 </pre>
-
+<br><br><br><br>
 ⑨DBCAにてサイレントでCREATE DATABASE実行
 <pre>
 su - oracle
