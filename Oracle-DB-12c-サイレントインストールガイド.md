@@ -93,6 +93,10 @@ export PATH
 <pre>
 ./runInstaller -ignoreSysPrereqs -waitforcompletion -silent -responseFile /home/oracle/response/db_install.rsp
 </pre>
+><pre>
+以下のメッセージが表示されるが、問題なし
+
+</pre>
 <br><br><br><br>
 ⑧rootユーザにてスクリプトを実行する
 <pre>
