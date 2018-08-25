@@ -5,17 +5,17 @@
 <br><br><br><br>
 ①Oracle DB 12cインストール前提のリポジトリインストール<br>
 ```
-yum -y install binutils compat-libcap1 gcc gcc-c++ glibc glibc.i686 glibc-devel glibc-devel.i686 ksh libaio libaio.i686 libaio-devel libaio-devel.i686 libgcc libgcc.i686 libstdc++ libstdc++.i686 libstdc++-devel libstdc++-devel.i686 compat-libstdc++-33 compat-libstdc++-33.i686 libXi libXi.i686 libXtst libXtst.i686 make sysstat e2fsprogs e2fsprogs-libs libX11 libX11.i686 libXau libXau.i686 libxcb libxcb.i686 net-tools nfs-utils smartmontools
+root:# yum -y install binutils compat-libcap1 gcc gcc-c++ glibc glibc.i686 glibc-devel glibc-devel.i686 ksh libaio libaio.i686 libaio-devel libaio-devel.i686 libgcc libgcc.i686 libstdc++ libstdc++.i686 libstdc++-devel libstdc++-devel.i686 compat-libstdc++-33 compat-libstdc++-33.i686 libXi libXi.i686 libXtst libXtst.i686 make sysstat e2fsprogs e2fsprogs-libs libX11 libX11.i686 libXau libXau.i686 libxcb libxcb.i686 net-tools nfs-utils smartmontools
 ```
 <br><br><br><br>
 ②カーネルパラメータ設定
 ```
-MEMTOTAL=$(free -b | sed -n '2p' | awk '{print $2}')
+root# MEMTOTAL=$(free -b | sed -n '2p' | awk '{print $2}')
 SHMMAX=$(expr $MEMTOTAL / 2)
 SHMMNI=4096
 PAGESIZE=$(getconf PAGE_SIZE)
 
-cat >> /etc/sysctl.conf << EOF
+root:# cat >> /etc/sysctl.conf << EOF
 fs.aio-max-nr = 1048576
 kernel.shmmax = $SHMMAX
 kernel.shmall = $(expr \( $SHMMAX / $PAGESIZE \) \* \( $SHMMNI / 16 \))
@@ -28,12 +28,12 @@ net.core.wmem_default = 262144
 net.core.wmem_max = 1048576
 EOF
 
-sysctl -p
+root:# sysctl -p
 ```
 <br><br><br><br>
 ③Oracle DB用のグループおよびユーザ作成
 ```
-groupadd -g 54321 oinstall
+root:# groupadd -g 54321 oinstall
 groupadd -g 54322 dba
 groupadd -g 54323 oper
 groupadd -g 54324 backupdba
@@ -41,12 +41,12 @@ groupadd -g 54325 dgdba
 groupadd -g 54326 kmdba
 groupadd -g 54327 racdba
 
-useradd -u 1200 -g oinstall -G dba,oper,backupdba,dgdba,kmdba,racdba -d /home/oracle oracle
+root:# useradd -u 1200 -g oinstall -G dba,oper,backupdba,dgdba,kmdba,racdba -d /home/oracle oracle
 ```
 <br><br><br><br>
 ④インストール先のディレクトリ作成
 ```
-mkdir -p /u01/app/oracle
+root:# mkdir -p /u01/app/oracle
 chown oracle:oinstall /u01/app/oracle
 mkdir -p /u01/app/oraInventory
 chown oracle:oinstall /u01/app/oraInventory
@@ -55,10 +55,10 @@ chmod -R g+w /u01
 <br><br><br><br>
 ⑤Oracleユーザのリソース設定
 ```
-vi /etc/pam.d/login
+root:# vi /etc/pam.d/login
 session    required     pam_limits.so
 
-vi /etc/security/limits.conf
+root:# vi /etc/security/limits.conf
 oracle  soft  nproc   2047
 oracle  hard  nproc   16384
 oracle  soft  nofile  1024
@@ -71,7 +71,7 @@ oracle  hard  stack   32768
 ⑥oracleユーザへスイッチし、環境変数設定
 ```
 su - oracle
-vi ~/.bash_profile
+oracle:# vi ~/.bash_profile
 umask 022
 export ORACLE_BASE=/u01/app/oracle
 export ORACLE_HOME=${ORACLE_BASE}/product/12.2.0/db_1
@@ -86,12 +86,20 @@ PATH=$PATH:$HOME/.local/bin:$HOME/bin:$ORACLE_HOME/bin
 
 export PATH
 
-. ~/.bash_profile
+oracle:# . ~/.bash_profile
 ```
 <br><br><br><br>
-⑦Oracle DB 12cをサイレントインストール
+⑦Oracle DB 12cをサイレントインストール<br>
+1.1. dbcaのレスポンスファイル修正<br>
 ```
-./runInstaller -ignoreSysPrereqs -waitforcompletion -silent -responseFile /home/oracle/response/db_install.rsp
+oracle:# vi dbca.rsp
+
+※修正ポイント
+・
+```
+1.2. dbcaサイレント実行<br>
+```
+oracle:# ./runInstaller -ignoreSysPrereqs -waitforcompletion -silent -responseFile /home/oracle/response/db_install.rsp
 ```
 以下のメッセージが表示されるが、問題なし
 >[WARNING] [INS-13014] ターゲット環境は、いくつかのオプションの要件を満たしていません。<br>
@@ -104,6 +112,6 @@ export PATH
 ⑧rootユーザにてスクリプトを実行する
 ```
 exit
-/u01/app/oraInventory/orainstRoot.sh
-/u01/app/oracle/product/12.2.0/db_1/root.sh
+root:# /u01/app/oraInventory/orainstRoot.sh
+root:# /u01/app/oracle/product/12.2.0/db_1/root.sh
 ```
