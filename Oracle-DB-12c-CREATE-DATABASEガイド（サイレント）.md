@@ -16,8 +16,8 @@ netca -silent -responsefile /home/oracle/response/netca.rsp
 1.1.レスポンスファイル修正<br>
 ```
 ```
-<br>
-1.2.DBCAにてサイレント実行
+
+1.2.DBCAにてサイレント実行<br>
 ```
 su - oracle
 dbca -silent -createdatabase -responsefile /home/oracle/response/dbca.rsp
