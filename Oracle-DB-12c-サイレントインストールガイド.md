@@ -107,9 +107,3 @@ exit
 /u01/app/oraInventory/orainstRoot.sh
 /u01/app/oracle/product/12.2.0/db_1/root.sh
 ```
-<br><br><br><br>
-⑨DBCAにてサイレントでCREATE DATABASE実行
-```
-su - oracle
-dbca -silent -createdatabase -responsefile /home/oracle/response/dbca.rsp
-```
