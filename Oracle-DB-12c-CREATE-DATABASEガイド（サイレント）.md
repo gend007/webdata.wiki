@@ -15,7 +15,7 @@ oracle:# netca -silent -responsefile /home/oracle/response/netca.rsp
 ②CREATE DATABASE実行<br>
 1.1.レスポンスファイル修正<br>
 ```
-oracle:# vi
+oracle:# vi dbca.rsp
 
 ※主な修正箇所（例：）
 ・グローバルDB名
