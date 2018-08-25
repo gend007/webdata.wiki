@@ -23,7 +23,16 @@ gdbName=genddb
 sid=orcl
 ・テンプレート名
 templateName=New_Database.dbt
-
+・sysユーザのpassword
+sysPassword=
+・systemユーザのpassword
+systemPassword=
+・EMの設定（構成する場合）
+emConfiguration=DBEXPRESS
+・データファイル作成の場所
+datafileDestination=/DATA
+・キャラクタセットの設定
+characterSet=JA16EUCTILDE
 ```
 
 1.2.DBCAにてサイレント実行<br>
