@@ -16,6 +16,7 @@ oracle:# netca -silent -responsefile /home/oracle/response/netca.rsp
 1.1.レスポンスファイル修正<br>
 ```
 oracle:# vi
+
 ※主な修正箇所（例：）
 ・グローバルDB名
 gdbName=genddb
