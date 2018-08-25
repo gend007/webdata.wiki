@@ -19,4 +19,6 @@ oracle:# vi
 ```
 
 1.2.DBCAにてサイレント実行<br>
-```oracle:# dbca -silent -createdatabase -responsefile /home/oracle/response/dbca.rsp```
+```
+oracle:# dbca -silent -createdatabase -responsefile /home/oracle/response/dbca.rsp
+```
