@@ -8,17 +8,17 @@
 ①Oracle リスナーの作成<br>
 netcaサイレント実行<br>
 ```
-netca -silent -responsefile /home/oracle/response/netca.rsp
+oracle:# netca -silent -responsefile /home/oracle/response/netca.rsp
 ```
 ※作成されるリスナー名：LISTENER、ポート：1521
 <br><br><br><br>
 ②CREATE DATABASE実行<br>
 1.1.レスポンスファイル修正<br>
 ```
+oracle:# vi
 ```
-
+<br>
 1.2.DBCAにてサイレント実行<br>
 ```
-su - oracle
-dbca -silent -createdatabase -responsefile /home/oracle/response/dbca.rsp
+oracle:# dbca -silent -createdatabase -responsefile /home/oracle/response/dbca.rsp
 ```
