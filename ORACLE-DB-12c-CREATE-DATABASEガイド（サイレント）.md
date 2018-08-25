@@ -5,4 +5,8 @@
 ※2 ORACLEユーザで作業すること
 <br><br><br><br>
 
-
+①DBCAにてサイレントでCREATE DATABASE実行
+```
+su - oracle
+dbca -silent -createdatabase -responsefile /home/oracle/response/dbca.rsp
+```
