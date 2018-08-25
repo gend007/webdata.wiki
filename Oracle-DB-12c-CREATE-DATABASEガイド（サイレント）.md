@@ -18,7 +18,5 @@ oracle:# netca -silent -responsefile /home/oracle/response/netca.rsp
 oracle:# vi
 ```
 <br>
-1.2.DBCAにてサイレント実行
-```
-oracle:# dbca -silent -createdatabase -responsefile /home/oracle/response/dbca.rsp
-```
+1.2.DBCAにてサイレント実行<br>
+```oracle:# dbca -silent -createdatabase -responsefile /home/oracle/response/dbca.rsp```
