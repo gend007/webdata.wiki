@@ -92,10 +92,28 @@ oracle:# . ~/.bash_profile
 ⑦Oracle DB 12cをサイレントインストール<br>
 1.1. dbcaのレスポンスファイル修正<br>
 ```
-oracle:# vi dbca.rsp
+oracle:# vi db_install.rsp
 
-※修正ポイント
-・
+※修正ポイント（例：）
+・インストールタイプ
+oracle.install.option=INSTALL_DB_SWONLY
+・インストールグループ
+UNIX_GROUP_NAME=oinstall
+・インベントリパス
+INVENTORY_LOCATION=/u01/app/oraInventory
+・ORACLEホーム設定
+ORACLE_HOME=/u01/app/oracle/product/12.2.0/db_1
+・ORACLEベース設定
+ORACLE_BASE=/u01/app/oracle
+・インストールエディション
+oracle.install.db.InstallEdition=EE
+・OSグループ設定
+oracle.install.db.OSDBA_GROUP=dba
+oracle.install.db.OSOPER_GROUP=dba
+oracle.install.db.OSBACKUPDBA_GROUP=dba
+oracle.install.db.OSDGDBA_GROUP=dba
+oracle.install.db.OSKMDBA_GROUP=dba
+oracle.install.db.OSRACDBA_GROUP=dba
 ```
 1.2. dbcaサイレント実行<br>
 ```
