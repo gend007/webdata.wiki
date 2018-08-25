@@ -40,3 +40,8 @@ characterSet=JA16EUCTILDE
 ```
 oracle:# dbca -silent -createdatabase -responsefile /home/oracle/response/dbca.rsp
 ```
+<br><br><br><br>
+③sqlplusにてsysdba権限でローカル接続<br>
+```
+oracle:# sqlplus / as sysdba
+```
