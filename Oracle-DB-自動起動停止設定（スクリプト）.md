@@ -13,7 +13,6 @@ orcl:/u01/app/oracle/product/12.2.0/db_1:Y　←NをYに修正
 ②起動停止スクリプト配置<br>
 
 ```
-
 ###スクリプトは以下に配置
 /etc/init.d
 ```
