@@ -90,7 +90,7 @@ oracle:# . ~/.bash_profile
 ```
 <br><br><br><br>
 ⑦Oracle DB 12cをサイレントインストール<br>
-1.1. dbcaのレスポンスファイル修正<br>
+1.1. OUIのレスポンスファイル修正<br>
 ```
 oracle:# vi db_install.rsp
 
@@ -115,7 +115,7 @@ oracle.install.db.OSDGDBA_GROUP=dba
 oracle.install.db.OSKMDBA_GROUP=dba
 oracle.install.db.OSRACDBA_GROUP=dba
 ```
-1.2. dbcaサイレント実行<br>
+1.2. OUIサイレント実行<br>
 ```
 oracle:# ./runInstaller -ignoreSysPrereqs -waitforcompletion -silent -responseFile /home/oracle/response/db_install.rsp
 ```
