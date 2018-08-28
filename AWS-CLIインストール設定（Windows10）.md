@@ -34,7 +34,9 @@ Default output format [None]: json　←json,text,tableが選択できる
 
 ```
 $ aws ec2 describe-regions --output table
+
 ```
+<br>
 ><pre>
 ----------------------------------------------------------
 |                     DescribeRegions                    |
