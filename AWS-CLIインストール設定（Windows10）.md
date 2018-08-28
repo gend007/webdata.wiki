@@ -7,7 +7,7 @@ https://s3.amazonaws.com/aws-cli/AWSCLI64PY3.msi
 ②インストール確認<br>
 以下のコマンドを実行し、AWS CLIが正常にインストールされたか確認<br>
 ```
-aws --version
+$ aws --version
 aws-cli/1.11.84 Python/3.6.2 Windows/7 botocore/1.5.47
 ```
 <br><br>
@@ -28,3 +28,36 @@ AWS Secret Access Key [None]: 　←③手順で取得した認証情報のSecre
 Default region name [None]: ap-northeast-1　←リージョンは東京
 Default output format [None]: json　←json,text,tableが選択できる
 ```
+
+<br>
+⑥認証情報が正しく設定されていること、および AWS に接続できることを確認
+```
+$ aws ec2 describe-regions --output table
+
+```
+
+
+><pre>----------------------------------------------------------
+|                     DescribeRegions                    |
++--------------------------------------------------------+
+||                        Regions                       ||
+|+-----------------------------------+------------------+|
+||             Endpoint              |   RegionName     ||
+|+-----------------------------------+------------------+|
+||  ec2.ap-south-1.amazonaws.com     |  ap-south-1      ||
+||  ec2.eu-west-3.amazonaws.com      |  eu-west-3       ||
+||  ec2.eu-west-2.amazonaws.com      |  eu-west-2       ||
+||  ec2.eu-west-1.amazonaws.com      |  eu-west-1       ||
+||  ec2.ap-northeast-3.amazonaws.com |  ap-northeast-3  ||
+||  ec2.ap-northeast-2.amazonaws.com |  ap-northeast-2  ||
+||  ec2.ap-northeast-1.amazonaws.com |  ap-northeast-1  ||
+||  ec2.sa-east-1.amazonaws.com      |  sa-east-1       ||
+||  ec2.ca-central-1.amazonaws.com   |  ca-central-1    ||
+||  ec2.ap-southeast-1.amazonaws.com |  ap-southeast-1  ||
+||  ec2.ap-southeast-2.amazonaws.com |  ap-southeast-2  ||
+||  ec2.eu-central-1.amazonaws.com   |  eu-central-1    ||
+||  ec2.us-east-1.amazonaws.com      |  us-east-1       ||
+||  ec2.us-east-2.amazonaws.com      |  us-east-2       ||
+||  ec2.us-west-1.amazonaws.com      |  us-west-1       ||
+||  ec2.us-west-2.amazonaws.com      |  us-west-2       ||
+|+-----------------------------------+------------------+|></pre>
