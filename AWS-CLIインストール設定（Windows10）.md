@@ -34,11 +34,8 @@ Default output format [None]: json　←json,text,tableが選択できる
 
 ```
 $ aws ec2 describe-regions --output table
-
 ```
-<br>
-><pre>
-----------------------------------------------------------
+>----------------------------------------------------------
 |                     DescribeRegions                    |
 +--------------------------------------------------------+
 ||                        Regions                       ||
@@ -62,4 +59,4 @@ $ aws ec2 describe-regions --output table
 ||  ec2.us-west-1.amazonaws.com      |  us-west-1       ||
 ||  ec2.us-west-2.amazonaws.com      |  us-west-2       ||
 |+-----------------------------------+------------------+|
-</pre>
+
