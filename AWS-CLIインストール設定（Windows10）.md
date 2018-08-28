@@ -25,6 +25,6 @@ http://docs.aws.amazon.com/general/latest/gr/getting-aws-sec-creds.html
 $ aws configure
 AWS Access Key ID [None]:  ←③手順で取得した認証情報のAccess Key IDを入力
 AWS Secret Access Key [None]: 　←③手順で取得した認証情報のSecret Access Keyを入力
-Default region name [None]: ap-northeast-1　←東京という意味
+Default region name [None]: ap-northeast-1　←リージョンは東京
 Default output format [None]: json　←json,text,tableが選択できる
 ```
