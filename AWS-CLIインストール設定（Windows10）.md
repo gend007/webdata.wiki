@@ -30,14 +30,13 @@ Default output format [None]: json　←json,text,tableが選択できる
 ```
 
 <br>
-⑥認証情報が正しく設定されていること、および AWS に接続できることを確認
+⑥認証情報が正しく設定されていること、および AWS に接続できることを確認<br>
+
 ```
 $ aws ec2 describe-regions --output table
-
 ```
-
-
-><pre>----------------------------------------------------------
+><pre>
+----------------------------------------------------------
 |                     DescribeRegions                    |
 +--------------------------------------------------------+
 ||                        Regions                       ||
@@ -60,4 +59,5 @@ $ aws ec2 describe-regions --output table
 ||  ec2.us-east-2.amazonaws.com      |  us-east-2       ||
 ||  ec2.us-west-1.amazonaws.com      |  us-west-1       ||
 ||  ec2.us-west-2.amazonaws.com      |  us-west-2       ||
-|+-----------------------------------+------------------+|></pre>
+|+-----------------------------------+------------------+|
+</pre>
