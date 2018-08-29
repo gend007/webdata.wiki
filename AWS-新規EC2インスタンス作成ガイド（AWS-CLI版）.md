@@ -34,5 +34,14 @@ $ aws ec2 run-instances --image-id <イメージID> --security-group-ids <セキ
 ```
 
 
+<br><br><br>
 
+⑤インスタンスのブリック IP アドレスを取得<br>
+```
+$ aws ec2 describe-instances --instance-ids <インスタンスID> --query "Reservations[0].Instances[0].PublicIpAddress"
+```
+
+<br><br><br>
+
+⑥SShにてインスタンスへ接続確認
 
