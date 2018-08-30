@@ -45,3 +45,21 @@ $ aws ec2 describe-instances --instance-ids <インスタンスID> --query "Rese
 
 ⑥SShにてインスタンスへ接続確認
 
+
+※その他よく使いそうなコマンド<br>
+
+・インスタンスの一覧表示
+```
+### インスタンスID表示
+aws ec2 describe-instances --query Reservations[].Instances[].InstanceId
+```
+
+
+<br>
+
+
+
+・インスタンスの削除
+```
+aws ec2 terminate-instances --instance-ids <インスタンスID>
+```
