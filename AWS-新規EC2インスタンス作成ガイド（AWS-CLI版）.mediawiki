@@ -30,7 +30,11 @@ $ aws ec2 create-key-pair --key-name <キーペア名> --query "KeyMaterial" --o
 
 ④EC2インスタンス作成
 ```
+■デフォルトのセキュリティグループ指定の場合
 $ aws ec2 run-instances --image-id <イメージID> --security-group-ids <セキュリティグループID> --count 1 --instance-type <インスタンスタイプ> --key-name <キーペア名> --query "Instances[0].InstanceId"
+
+■カスタムセキュリティグループ指定の場合
+$ aws ec2 run-instances --image-id <イメージID> --security-group-ids <セキュリティグループID> --subnet-id <subnetID> --count 1 --instance-type <インスタンスタイプ> --key-name <キーペア名> --query "Instances[0].InstanceId"
 ```
 
 
