@@ -56,15 +56,36 @@ $ aws ec2 describe-instances --instance-ids <インスタンスID> --query "Rese
 ・インスタンスの一覧表示
 ```
 ### インスタンスID表示
-aws ec2 describe-instances --query Reservations[].Instances[].InstanceId
+$ aws ec2 describe-instances --query Reservations[].Instances[].InstanceId
 ```
-
 
 <br>
 
-
-
 ・インスタンスの削除
 ```
-aws ec2 terminate-instances --instance-ids <インスタンスID>
+$ aws ec2 terminate-instances --instance-ids <インスタンスID>
 ```
+
+<br>
+
+・インスタンスへタグ名の付与
+```
+$ aws ec2 create-tags --resources <インスタンスID> --tags Key=Name,Value=<タグ名>
+```
+
+<br>
+
+・インスタンスの起動
+```
+$ aws ec2 start-instances --instance-ids <インスタンスID>
+```
+
+<br>
+
+・インスタンスの停止
+```
+$ aws ec2 stop-instances --instance-ids <インスタンスID>
+```
+
+
+
