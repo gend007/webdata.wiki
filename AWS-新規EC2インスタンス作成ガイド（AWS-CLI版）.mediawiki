@@ -87,5 +87,9 @@ $ aws ec2 start-instances --instance-ids <インスタンスID>
 $ aws ec2 stop-instances --instance-ids <インスタンスID>
 ```
 
+<br>
 
-
+・インスタンスのバックアップ
+```
+$ aws ec2 create-image --instance-id <インスタンスID> --name "<バックアップファイル名>"
+```
