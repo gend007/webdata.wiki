@@ -1,0 +1,29 @@
+①VPCの作成<br>
+```
+$ aws ec2 create-vpc --cidr-block <IPアドレス/プレフィックス>
+```
+
+<br>
+
+
+②サブネットの作成<br>
+```
+$ aws ec2 create-subnet --vpc-id <VPCID> --cidr-block <IPアドレス/プレフィックス>
+```
+
+
+<br>
+
+
+③インターネットゲートウェイの作成<br>
+```
+$ aws ec2 create-internet-gateway
+```
+
+<br>
+
+④VPCへのアタッチ<br>
+```
+$ aws ec2 attach-internet-gateway --internet-gateway-id <GWID> --vpc-id <VPCID>
+```
+
