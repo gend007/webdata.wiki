@@ -27,3 +27,23 @@ $ aws ec2 create-internet-gateway
 $ aws ec2 attach-internet-gateway --internet-gateway-id <GWID> --vpc-id <VPCID>
 ```
 
+<br>
+
+⑤ルートテーブル作成<br>
+```
+$ aws ec2 create-route-table --vpc-id <vpcID>
+```
+
+<br>
+
+⑥ルートの作成<br>
+```
+$ aws ec2 create-route --route-table-id <ルートテーブルID> --destination-cidr-block <許可IP/プレフィックス> --gateway-id <ゲートウェイID>
+```
+
+<br>
+
+⑦ルートテーブルへサブネット関連付け<br>
+```
+$ aws ec2 associate-route-table --route-table-id <ルートテーブルID> --subnet-id <サブネットID>
+```
