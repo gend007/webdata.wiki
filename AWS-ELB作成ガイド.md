@@ -6,7 +6,7 @@
 
 ①ELBの新規作成<br>
 ```
-aws elb create-load-balancer --load-balancer-name <ELB名> --listeners Protocol=HTTP,LoadBalancerPort=80,InstanceProtocol=HTTP,InstancePort=80 --subnets <サブネットID> --scheme internal --security-groups <セキュリティグループID>
+aws elb create-load-balancer --load-balancer-name <ELB名> --listeners Protocol=HTTP,LoadBalancerPort=80,InstanceProtocol=HTTP,InstancePort=80 --subnets <サブネットID> --security-groups <セキュリティグループID>
 ```
 
 
