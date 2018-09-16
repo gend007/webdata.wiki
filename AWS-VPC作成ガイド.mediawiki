@@ -8,7 +8,7 @@ $ aws ec2 create-vpc --cidr-block <IPアドレス/プレフィックス>
 
 ②サブネットの作成<br>
 ```
-$ aws ec2 create-subnet --vpc-id <VPCID> --cidr-block <IPアドレス/プレフィックス>
+$ aws ec2 create-subnet --vpc-id <VPCID> --cidr-block <IPアドレス/プレフィックス> --availability-zone <アベイラビリティゾーン>
 ```
 
 
